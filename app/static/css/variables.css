@@ -1,0 +1,15 @@
+:root{
+    --background:#08111F;
+    --surface:#111C2D;
+    --surface-hover:#18263D;
+    --primary:#1F8BFF;
+    --primary-hover:#4AA3FF;
+    --success:#22C55E;
+    --warning:#F59E0B;
+    --danger:#EF4444;
+    --text:#F8FAFC;
+    --text-secondary:#94A3B8;
+    --border:#243247;
+    --radius:16px;
+    --shadow:0 10px 35px rgba(0,0,0,.35);
+}

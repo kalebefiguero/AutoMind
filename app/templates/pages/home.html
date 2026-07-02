@@ -1,0 +1,45 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="content">
+
+    <h1>Bem-vindo ao AutoMind</h1>
+
+    <p class="subtitle">
+        Transformando dados industriais em decisões inteligentes.
+    </p>
+
+    <div class="kpi-grid">
+
+        {% with titulo="Equipamentos Online", valor="128", descricao="Equipamentos monitorados" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+        {% with titulo="Alarmes Ativos", valor="04", descricao="Necessitam atenção" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+        {% with titulo="Disponibilidade", valor="98,7%", descricao="Últimas 24 horas" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+        {% with titulo="Ordens de Serviço", valor="21", descricao="Em andamento" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+    </div>
+
+    <div class="dashboard-grid">
+
+    {% include "components/chart_panel.html" %}
+
+    {% include "components/events_table.html" %}
+
+</div>
+
+</div>
+
+{% endblock %}
