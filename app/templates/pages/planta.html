@@ -1,0 +1,43 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Planta{% endblock %}
+
+{% block content %}
+
+<div class="content">
+
+    <h1>Centro de Controle</h1>
+
+    <p class="subtitle">
+
+        Visão geral da planta industrial.
+
+    </p>
+
+    <div class="kpi-grid">
+
+        {% with titulo="Equipamentos", valor=total, descricao="Cadastrados" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+        {% with titulo="Operando", valor=operando, descricao="Online" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+        {% with titulo="Atenção", valor=atencao, descricao="Necessitam inspeção" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+        {% with titulo="Críticos", valor=criticos, descricao="Intervenção imediata" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+        
+    </div>
+
+    {% include "components/plant_map.html" %}
+
+    <div id="plantOverview"></div>
+
+</div>
+
+{% endblock %}

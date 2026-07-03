@@ -1,0 +1,60 @@
+<div class="panel">
+
+    <div class="panel-header">
+        <h2>Monitoramento em Tempo Real</h2>
+    </div>
+
+    <table class="equipment-table">
+
+        <thead>
+
+            <tr>
+                <th>TAG</th>
+                <th>Equipamento</th>
+                <th>Corrente</th>
+                <th>Temperatura</th>
+                <th>RPM</th>
+                <th>Status</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for equipamento in equipamentos %}
+
+            <tr>
+
+                <td>{{ equipamento.tag }}</td>
+
+                <td>{{ equipamento.nome }}</td>
+
+                <td>{{ equipamento.corrente }} A</td>
+
+                <td>{{ equipamento.temperatura }} °C</td>
+
+                <td>{{ equipamento.rpm }}</td>
+
+                <td>{{ equipamento.status }}</td>
+
+            </tr>
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="6" style="text-align:center;padding:30px;">
+
+                    Nenhum equipamento cadastrado.
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>

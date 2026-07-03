@@ -1,0 +1,79 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Novo Equipamento{% endblock %}
+
+{% block content %}
+
+<div class="content">
+
+    <h1>Novo Equipamento</h1>
+
+    <p class="subtitle">
+        Cadastro de ativos industriais.
+    </p>
+
+    <form method="POST">
+
+        {{ form.hidden_tag() }}
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>TAG</label>
+
+                {{ form.tag(class="form-control") }}
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Nome</label>
+
+                {{ form.nome(class="form-control") }}
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Tipo</label>
+
+                {{ form.tipo(class="form-control") }}
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Setor</label>
+
+                {{ form.setor(class="form-control") }}
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Fabricante</label>
+
+                {{ form.fabricante(class="form-control") }}
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Modelo</label>
+
+                {{ form.modelo(class="form-control") }}
+
+            </div>
+
+        </div>
+
+        <br>
+
+        {{ form.submit(class="primary-button") }}
+
+    </form>
+
+</div>
+
+{% endblock %}

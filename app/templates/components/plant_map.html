@@ -1,0 +1,29 @@
+<div class="plant-map">
+
+    {% for equipamento in equipamentos %}
+
+        <a href="/equipamentos/{{ equipamento.id }}" class="plant-card">
+
+            <div class="plant-status
+                {% if equipamento.status == 'Operando' %}
+                    green
+                {% elif equipamento.status == 'Atenção' %}
+                    yellow
+                {% else %}
+                    red
+                {% endif %}
+            "></div>
+
+            <div>
+
+                <strong>{{ equipamento.nome }}</strong>
+
+                <p>{{ equipamento.setor }}</p>
+
+            </div>
+
+        </a>
+
+    {% endfor %}
+
+</div>

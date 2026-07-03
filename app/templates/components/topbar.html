@@ -1,18 +1,60 @@
 <header class="topbar">
 
-    <div class="search">
+    <div class="search-box">
 
-        <input type="text" placeholder="Pesquisar equipamentos, colaboradores, OS...">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            placeholder="Pesquisar equipamentos, TAGs, OS, colaboradores...">
 
     </div>
 
-    <div class="user-area">
+    <div class="topbar-right">
 
-        <span class="notification">🔔</span>
+        <div class="system-status">
 
-        <span class="username">
-            Kalebe
-        </span>
+            <span class="status-dot"></span>
+
+            <span>Sistema Online</span>
+
+        </div>
+
+        <div class="clock">
+
+            <i class="fa-regular fa-clock"></i>
+
+            <span id="clock"></span>
+
+        </div>
+
+        <div class="top-icons">
+
+            <i class="fa-solid fa-satellite-dish" title="Comunicação"></i>
+
+            <i class="fa-solid fa-network-wired" title="Rede"></i>
+
+            <i class="fa-solid fa-bell" title="Notificações"></i>
+
+            <span class="badge">3</span>
+
+        </div>
+
+        <div class="user">
+
+            <img
+                src="{{ url_for('static', filename='images/avatars/avatar.png') }}"
+                alt="Administrador">
+
+            <div>
+
+                <strong>Kalebe</strong>
+
+                <small>Administrador</small>
+
+            </div>
+
+        </div>
 
     </div>
 

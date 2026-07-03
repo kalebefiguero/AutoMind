@@ -1,0 +1,92 @@
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h2>Lista de Equipamentos</h2>
+
+    </div>
+
+    <table class="equipment-table">
+
+        <thead>
+
+            <tr>
+
+                <th>TAG</th>
+
+                <th>Nome</th>
+
+                <th>Tipo</th>
+
+                <th>Setor</th>
+
+                <th>Fabricante</th>
+
+                <th>Modelo</th>
+
+                <th>Ações</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for equipamento in equipamentos %}
+
+            <tr>
+
+                <td>{{ equipamento.tag }}</td>
+
+                <td>
+    <a href="{{ url_for('equipamentos.visualizar_equipamento', id=equipamento.id) }}"
+       class="equipment-link">
+        {{ equipamento.nome }}
+    </a>
+</td>
+
+                <td>{{ equipamento.tipo }}</td>
+
+                <td>{{ equipamento.setor }}</td>
+
+                <td>{{ equipamento.fabricante }}</td>
+
+                <td>{{ equipamento.modelo }}</td>
+
+                <td>
+
+                    <button class="icon-btn">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </button>
+
+                    <button class="icon-btn delete">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="7" style="text-align:center;padding:30px;">
+
+                    Nenhum equipamento cadastrado.
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>

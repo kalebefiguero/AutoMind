@@ -2,7 +2,11 @@
 
     <span class="kpi-title">{{ titulo }}</span>
 
-    <h2>{{ valor }}</h2>
+    {% if id %}
+        <h2 id="{{ id }}">{{ valor }}</h2>
+    {% else %}
+        <h2>{{ valor }}</h2>
+    {% endif %}
 
     <small>{{ descricao }}</small>
 

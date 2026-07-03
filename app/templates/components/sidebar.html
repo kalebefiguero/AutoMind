@@ -2,30 +2,63 @@
 
     <div class="logo">
 
+    <img
+        src="{{ url_for('static', filename='images/logo/logo.svg') }}"
+        class="logo-img"
+        alt="AutoMind">
+
+    <div>
+
         <h1>AutoMind</h1>
 
         <span>Industrial Intelligence</span>
 
     </div>
 
+</div>
+
     <nav>
 
-        <a href="#">Dashboard</a>
+    <a href="/">
+        <i class="fa-solid fa-gauge-high"></i>
+        <span>Dashboard</span>
+    </a>
 
-        <a href="#">Monitoramento</a>
+    <a href="#">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Monitoramento</span>
+    </a>
 
-        <a href="#">Ativos</a>
+    <a href="/equipamentos">
+        <i class="fa-solid fa-industry"></i>
+        <span>Equipamentos</span>
+    </a>
 
-        <a href="#">Anomalias</a>
+    <a href="#">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Anomalias</span>
+    </a>
 
-        <a href="#">Relatórios</a>
+    <a href="#">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Relatórios</span>
+    </a>
 
-        <a href="#">Manutenção</a>
+    <a href="#">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <span>Manutenção</span>
+    </a>
 
-        <a href="#">Nexus IA</a>
+    <a href="#">
+        <i class="fa-solid fa-brain"></i>
+        <span>Nexus IA</span>
+    </a>
 
-        <a href="#">Configurações</a>
+    <a href="#">
+        <i class="fa-solid fa-gear"></i>
+        <span>Configurações</span>
+    </a>
 
-    </nav>
+</nav>
 
 </aside>

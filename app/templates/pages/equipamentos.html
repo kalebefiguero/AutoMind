@@ -1,0 +1,57 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Equipamentos{% endblock %}
+
+{% block content %}
+
+<div class="content">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Equipamentos</h1>
+
+            <p class="subtitle">
+                Gerenciamento dos ativos industriais.
+            </p>
+
+        </div>
+
+        <a href="/equipamentos/novo" class="primary-button">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Novo Equipamento
+
+        </a>
+
+    </div>
+
+    <div class="kpi-grid">
+
+        {% with titulo="Total", valor=equipamentos|length, descricao="Equipamentos cadastrados" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+        {% with titulo="Online", valor="0", descricao="Em operação" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+        {% with titulo="Parados", valor="0", descricao="Necessitam atenção" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+        {% with titulo="Alarmes", valor="0", descricao="Críticos" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+    </div>
+
+    <br>
+
+    {% include "components/equipment_table.html" %}
+
+</div>
+
+{% endblock %}

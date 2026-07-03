@@ -1,0 +1,33 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Dashboard Executivo{% endblock %}
+
+{% block content %}
+
+<div class="content">
+
+    <h1>Dashboard Executivo</h1>
+
+    <div class="kpi-grid">
+
+        {% with titulo="Equipamentos", valor=total, descricao="Cadastrados" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+        {% with titulo="Health Médio", valor=health_medio ~ "%", descricao="Planta" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+        {% with titulo="Críticos", valor=criticos, descricao="Equipamentos" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+        {% with titulo="OS Abertas", valor=os_abertas, descricao="Manutenção" %}
+            {% include "components/kpi_card.html" %}
+        {% endwith %}
+
+    </div>
+
+</div>
+
+{% endblock %}

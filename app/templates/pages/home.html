@@ -14,15 +14,15 @@
 
     <div class="kpi-grid">
 
-        {% with titulo="Equipamentos Online", valor="128", descricao="Equipamentos monitorados" %}
+        {% with titulo="Equipamentos Online", valor=total, descricao="Equipamentos monitorados" %}
             {% include "components/kpi_card.html" %}
         {% endwith %}
 
-        {% with titulo="Alarmes Ativos", valor="04", descricao="Necessitam atenção" %}
+        {% with titulo="Alarmes Ativos", valor=alarmes, descricao="Necessitam atenção" %}
             {% include "components/kpi_card.html" %}
         {% endwith %}
 
-        {% with titulo="Disponibilidade", valor="98,7%", descricao="Últimas 24 horas" %}
+        {% with titulo="Disponibilidade", valor=online, descricao="Últimas 24 horas" %}
             {% include "components/kpi_card.html" %}
         {% endwith %}
 

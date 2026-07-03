@@ -1,0 +1,60 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ equipamento.nome }}{% endblock %}
+
+{% block content %}
+
+<div class="content">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>{{ equipamento.nome }}</h1>
+
+            <p class="subtitle">
+                TAG {{ equipamento.tag }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <div id="alarmBox" class="alarm-box" style="display:none;"></div>
+
+    {% include "components/equipment_dashboard.html" %}
+
+    <div class="nexus-card">
+
+    <div class="nexus-header">
+
+        <i class="fa-solid fa-brain"></i>
+
+        <h3>Nexus IA</h3>
+
+        <div class="panel">
+
+    <div class="panel-header">
+
+        <h2>
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            Timeline de Eventos
+        </h2>
+
+    </div>
+
+    <div id="timelineEventos" class="timeline"></div>
+
+</div>
+
+    </div>
+
+    <h2 id="iaNivel">Analisando equipamento...</h2>
+
+    <p id="iaMensagem">
+        Aguardando leitura...
+    </p>
+
+</div>
+
+{% endblock %}

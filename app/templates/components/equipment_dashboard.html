@@ -1,0 +1,92 @@
+<div class="panel">
+
+    <div class="equipment-header">
+
+        <div>
+
+            <h2>{{ equipamento.nome }}</h2>
+
+            <p>TAG {{ equipamento.tag }}</p>
+
+        </div>
+
+        <div class="status-badge">
+
+            {{ equipamento.status }}
+
+        </div>
+
+    </div>
+
+    <div class="equipment-info">
+
+        <div>
+            <strong>Fabricante</strong>
+            <span>{{ equipamento.fabricante }}</span>
+        </div>
+
+        <div>
+            <strong>Modelo</strong>
+            <span>{{ equipamento.modelo }}</span>
+        </div>
+
+        <div>
+            <strong>Tipo</strong>
+            <span>{{ equipamento.tipo }}</span>
+        </div>
+
+        <div>
+            <strong>Setor</strong>
+            <span>{{ equipamento.setor }}</span>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="kpi-grid">
+
+    {% with titulo="Corrente", valor=equipamento.corrente ~ " A", descricao="Corrente", id="corrente" %}
+    {% include "components/kpi_card.html" %}
+{% endwith %}
+
+{% with titulo="Temperatura", valor=equipamento.temperatura ~ " °C", descricao="Temperatura", id="temperatura" %}
+    {% include "components/kpi_card.html" %}
+{% endwith %}
+
+{% with titulo="RPM", valor=equipamento.rpm, descricao="Rotação", id="rpm" %}
+    {% include "components/kpi_card.html" %}
+{% endwith %}
+
+{% with titulo="Status", valor=equipamento.status, descricao="Operação", id="status" %}
+    {% include "components/kpi_card.html" %}
+{% endwith %}
+
+<div class="kpi-card health-good" id="healthCard">
+
+    <div class="kpi-title">
+        Health Score
+    </div>
+
+    <h2 id="healthValue">
+        100%
+    </h2>
+
+    <div class="kpi-description">
+        Saúde do equipamento
+    </div>
+
+</div>
+</div>
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h2>Histórico do Equipamento</h2>
+
+    </div>
+
+    <div style="height:400px;">
+    <canvas id="equipmentChart"></canvas>
+</div>
